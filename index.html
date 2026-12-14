@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Lost &amp; Found</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN AND SIGNUP -->
+    <section id="authScreen" class="auth-screen">
+        <div class="auth-card">
+            <div class="brand-mark">✿</div>
+            <h1>Campus Lost &amp; Found</h1>
+            <p class="auth-subtitle">Helping lost things find their way home.</p>
+
+            <div class="auth-tabs">
+                <button id="showLogin" class="auth-tab active">Log In</button>
+                <button id="showSignup" class="auth-tab">Sign Up</button>
+            </div>
+
+            <form id="loginForm">
+                <label for="loginEmail">Email address</label>
+                <input id="loginEmail" type="email" placeholder="you@college.edu" required>
+
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" placeholder="Enter your password" required>
+
+                <button type="submit" class="primary-button full">Log In</button>
+            </form>
+
+            <form id="signupForm" class="hidden">
+                <label for="signupName">Full name</label>
+                <input id="signupName" type="text" placeholder="Your name" required>
+
+                <label for="signupEmail">Email address</label>
+                <input id="signupEmail" type="email" placeholder="you@college.edu" required>
+
+                <div class="form-row">
+                    <div>
+                        <label for="signupPhone">Contact number</label>
+                        <input id="signupPhone" type="tel" placeholder="98765 43210" required>
+                    </div>
+                    <div>
+                        <label for="signupDepartment">Department</label>
+                        <input id="signupDepartment" type="text" placeholder="e.g. Computer Science" required>
+                    </div>
+                </div>
+
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password" placeholder="At least 6 characters" minlength="6" required>
+
+                <button type="submit" class="primary-button full">Create Account</button>
+            </form>
+
+            <p id="authMessage" class="auth-message"></p>
+            <p class="demo-hint">Admin demo: <strong>admin@campus.edu</strong> / <strong>admin123</strong></p>
+        </div>
+    </section>
+
+    <!-- MAIN APPLICATION -->
+    <div id="appScreen" class="app-shell hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-mark small">✿</span>
+                <span>Lost &amp; Found</span>
+            </div>
+
+            <p class="sidebar-label">BROWSE</p>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="all">
+                    <span class="nav-icon">▦</span>
+                    <span>All Items</span>
+                    <span id="allCount" class="nav-count">0</span>
+                </button>
+                <button class="nav-item" data-view="lost">
+                    <span class="nav-icon">?</span>
+                    <span>Lost Items</span>
+                </button>
+                <button class="nav-item" data-view="found">
+                    <span class="nav-icon">✓</span>
+                    <span>Found Items</span>
+                </button>
+                <button class="nav-item" data-view="mine">
+                    <span class="nav-icon">☺</span>
+                    <span>My Posts</span>
+                </button>
+                <button class="nav-item" data-view="claims">
+                    <span class="nav-icon">✉</span>
+                    <span>Claim Requests</span>
+                    <span id="claimCount" class="nav-count hidden">0</span>
+                </button>
+                <button id="adminNav" class="nav-item hidden" data-view="admin">
+                    <span class="nav-icon">⚙</span>
+                    <span>Admin Panel</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p class="sidebar-label">YOUR ACCOUNT</p>
+                <button id="profileButton" class="profile-button">
+                    <span id="sidebarAvatar" class="avatar">S</span>
+                    <span class="profile-details">
+                        <strong id="sidebarName">Your Profile</strong>
+                        <small id="sidebarDept">View profile</small>
+                    </span>
+                    <span class="profile-arrow">›</span>
+                </button>
+                <button id="logoutButton" class="logout-button">↪ &nbsp; Log Out</button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">CAMPUS LOST &amp; FOUND PORTAL</p>
+                    <h1 id="welcomeHeading">Hello!</h1>
+                    <p class="subtitle">Lost something? Found something? You're in the right place.</p>
+                </div>
+                <button id="addItemButton" class="primary-button">
+                    <span>＋</span> Report an Item
+                </button>
+            </header>
+
+            <!-- SEARCH AND FILTER -->
+            <section id="toolbar" class="toolbar">
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input id="searchInput" type="search" placeholder="Search by name, description or location..." aria-label="Search items">
+                </div>
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="all">All categories</option>
+                </select>
+            </section>
+
+            <!-- ITEMS / CLAIMS / ADMIN -->
+            <section class="items-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow" id="sectionEyebrow">EVERYTHING ON CAMPUS</p>
+                        <h2 id="sectionTitle">All Items</h2>
+                    </div>
+                    <p id="itemCount" class="item-count">0 items</p>
+                </div>
+                <div id="contentArea"></div>
+            </section>
+
+            <footer class="app-footer">
+                Made with care for our campus community <span>✿</span>
+            </footer>
+        </main>
+    </div>
+
+    <!-- REPORT ITEM MODAL -->
+    <div id="itemModal" class="modal hidden">
+        <div class="modal-backdrop" data-close></div>
+        <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="itemModalHeading">
+            <header class="modal-header">
+                <div>
+                    <p class="eyebrow">NEW POST</p>
+                    <h2 id="itemModalHeading">Report an item</h2>
+                </div>
+                <button class="icon-button" data-close aria-label="Close">×</button>
+            </header>
+
+            <form id="itemForm">
+                <p class="field-label">This item is</p>
+                <div class="type-toggle">
+                    <label><input type="radio" name="itemType" value="lost" checked><span>Lost</span></label>
+                    <label><input type="radio" name="itemType" value="found"><span>Found</span></label>
+                </div>
+
+                <div class="form-row">
+                    <div>
+                        <label for="itemName">Item name</label>
+                        <input id="itemName" type="text" placeholder="e.g. Blue water bottle" maxlength="60" required>
+                    </div>
+                    <div>
+                        <label for="itemCategory">Category</label>
+                        <select id="itemCategory" required></select>
+                    </div>
+                </div>
+
+                <label for="itemDescription">Description</label>
+                <textarea id="itemDescription" rows="3" placeholder="Colour, brand, any marks that help identify it..." required></textarea>
+
+                <div class="form-row">
+                    <div>
+                        <label for="itemLocation">Location</label>
+                        <input id="itemLocation" type="text" placeholder="e.g. Library, 2nd floor" required>
+                    </div>
+                    <div>
+                        <label for="itemDate">Date</label>
+                        <input id="itemDate" type="date" required>
+                    </div>
+                </div>
+
+                <label for="itemImage">Photo (optional)</label>
+                <input id="itemImage" type="file" accept="image/*">
+                <img id="imagePreview" class="image-preview hidden" alt="Preview of uploaded item">
+
+                <div class="modal-footer">
+                    <button type="button" class="secondary-button" data-close>Cancel</button>
+                    <button type="submit" class="primary-button">Post Item</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- ITEM DETAILS MODAL -->
+    <div id="detailModal" class="modal hidden">
+        <div class="modal-backdrop" data-close></div>
+        <section class="modal-panel" role="dialog" aria-modal="true">
+            <header class="modal-header">
+                <div>
+                    <p class="eyebrow" id="detailEyebrow">ITEM DETAILS</p>
+                    <h2 id="detailTitle">Item</h2>
+                </div>
+                <button class="icon-button" data-close aria-label="Close">×</button>
+            </header>
+            <div id="detailBody"></div>
+        </section>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div id="profileModal" class="modal hidden">
+        <div class="modal-backdrop" data-close></div>
+        <section class="modal-panel small" role="dialog" aria-modal="true">
+            <header class="modal-header">
+                <div>
+                    <p class="eyebrow">YOUR ACCOUNT</p>
+                    <h2>Profile details</h2>
+                </div>
+                <button class="icon-button" data-close aria-label="Close">×</button>
+            </header>
+            <form id="profileForm">
+                <label for="profileName">Full name</label>
+                <input id="profileName" type="text" required>
+
+                <label for="profileEmail">Email address</label>
+                <input id="profileEmail" type="email" disabled>
+
+                <label for="profilePhone">Contact number</label>
+                <input id="profilePhone" type="tel" required>
+
+                <label for="profileDepartment">Department</label>
+                <input id="profileDepartment" type="text" required>
+
+                <div class="modal-footer">
+                    <span id="profileMessage" class="save-status"></span>
+                    <button type="submit" class="primary-button">Save Changes</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
